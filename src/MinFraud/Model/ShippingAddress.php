@@ -18,10 +18,12 @@ class ShippingAddress extends Address
     public readonly ?int $distanceToBillingAddress;
 
     /**
-     * @var bool|null This property is true if the shipping
-     *                address is an address associated with fraudulent transactions. The property
-     *                is false when the address is not associated with increased risk. The
-     *                property will be `null` when a shipping address is not provided.
+     * @var bool|null This is true if the shipping address is associated with
+     *                fraudulent transactions. The minFraud web service
+     *                deprecated this field. This is `null` when the web
+     *                service does not return it.
+     *
+     * @deprecated 3.9.0 this property will be removed in 4.0.0
      */
     public readonly ?bool $isHighRisk;
 
