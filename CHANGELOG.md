@@ -4,6 +4,14 @@ CHANGELOG
 3.9.0
 ------------------
 
+* Deprecated the `ipAddress` parameter and the `ip_address` key of
+  `MaxMind\MinFraud\ReportTransaction::report()`. An IP address is a poor way
+  to identify a transaction, because IP addresses are shared and change. Use
+  `transactionId`, `minfraudId`, or `maxmindId` instead (`transaction_id`,
+  `minfraud_id`, or `maxmind_id` in the array form). Passing an IP address
+  now triggers a silenced `E_USER_DEPRECATED` error. The input will be removed
+  in 4.0.0. If you pass `report()` arguments by position, switch to named
+  arguments, because the removal shifts the position of later arguments.
 * Deprecated `isHighRisk` in `MaxMind\MinFraud\Model\ShippingAddress`. The
   minFraud web service is removing the `shipping_address.is_high_risk` field
   from its responses. The property will be removed in 4.0.0.

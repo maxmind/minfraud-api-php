@@ -38,10 +38,10 @@ class ReportTransactionTest extends ServiceClientTester
             Data::minimalRequest(),
             [
                 'chargeback_code' => null,
+                'ip_address' => null,
                 'maxmind_id' => null,
                 'minfraud_id' => null,
                 'notes' => null,
-                'transaction_id' => null,
             ]
         );
         $this->createReportTransactionRequest(
@@ -59,8 +59,8 @@ class ReportTransactionTest extends ServiceClientTester
         $this->createReportTransactionRequest($req, 1)->report($req);
 
         $req = [
-            'ip_address' => '1.1.1.1',
             'tag' => 'clear',
+            'transaction_id' => 'abc123',
         ];
         $this->createReportTransactionRequest($req, 1)->report($req);
 
@@ -81,6 +81,34 @@ class ReportTransactionTest extends ServiceClientTester
             'transaction_id' => 'abc123',
         ];
         $this->createReportTransactionRequest($req, 1)->report($req);
+    }
+
+    public function testIpAddressDeprecation(): void
+    {
+        $deprecations = [];
+        set_error_handler(
+            static function (int $errno, string $errstr) use (&$deprecations): bool {
+                $deprecations[] = $errstr;
+
+                return true;
+            },
+            \E_USER_DEPRECATED,
+        );
+
+        try {
+            $req = ['ip_address' => '1.2.3.4', 'tag' => 'not_fraud'];
+            $this->createReportTransactionRequest($req, 1)->report(ipAddress: '1.2.3.4', tag: 'not_fraud');
+            $this->assertCount(1, $deprecations);
+
+            $this->createReportTransactionRequest($req, 1)->report($req);
+            $this->assertCount(2, $deprecations);
+
+            $req = Data::minimalRequest();
+            $this->createReportTransactionRequest($req, 1)->report($req);
+            $this->assertCount(2, $deprecations);
+        } finally {
+            restore_error_handler();
+        }
     }
 
     /**
@@ -122,14 +150,17 @@ class ReportTransactionTest extends ServiceClientTester
     public static function requestsMissingRequiredFields(): array
     {
         return [
-            'Missing one of ip_address, maxmind_id, minfraud_id, or transaction_id' => [
+            'Missing one of maxmind_id, minfraud_id, or transaction_id' => [
                 ['tag' => 'not_fraud'],
             ],
-            'Missing tag' => [
-                ['ip_address' => '1.2.3.4'],
-            ],
             'Null ip_address' => [
-                array_merge(Data::minimalRequest(), ['ip_address' => null]),
+                ['tag' => 'not_fraud', 'ip_address' => null],
+            ],
+            'Missing tag' => [
+                ['transaction_id' => 'abc123'],
+            ],
+            'Null transaction_id' => [
+                array_merge(Data::minimalRequest(), ['transaction_id' => null]),
             ],
             'Null tag' => [
                 array_merge(Data::minimalRequest(), ['tag' => null]),
