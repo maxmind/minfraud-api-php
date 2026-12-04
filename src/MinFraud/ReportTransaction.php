@@ -52,12 +52,14 @@ class ReportTransaction extends ServiceClient
      *
      * @param array<string, mixed> $values         An array of transaction parameters. The keys are the same
      *                                             as the JSON keys. You may use either this or the named
-     *                                             arguments, but not both.
-     * @param string               $ipAddress      Optional. The IP address of the customer placing the
-     *                                             order. This should be passed as a string like
-     *                                             "44.55.66.77" or "2001:db8::2:1". This field is not
-     *                                             required if you provide at least one of the transaction's
-     *                                             `maxmindId`, `minfraudId`, or `transactionId`.
+     *                                             arguments, but not both. The `ip_address` key is
+     *                                             deprecated. See `$ipAddress`.
+     * @param string               $ipAddress      Deprecated. Use `transactionId`, `minfraudId`, or
+     *                                             `maxmindId` instead. An IP address is a poor way to
+     *                                             identify a transaction, because IP addresses are shared
+     *                                             and change. Version 4.0.0 removes this parameter. The IP
+     *                                             address of the customer placing the order, as a string
+     *                                             like "44.55.66.77" or "2001:db8::2:1".
      * @param string               $tag            Required. A string indicating the likelihood that a
      *                                             transaction may be fraudulent. Possible values:
      *                                             not_fraud, suspected_fraud, spam_or_abuse,
@@ -69,13 +71,13 @@ class ReportTransaction extends ServiceClient
      *                                             returned in the `maxmindID` field of a response for a
      *                                             successful minFraud request. This field is not
      *                                             required if you provide at least one of the transaction's
-     *                                             `ipAddress`, `minfraudId`, or `transactionId`. You are
+     *                                             `minfraudId` or `transactionId`. You are
      *                                             encouraged to provide it, if possible.
      * @param string               $minfraudId     Optional. A UUID that identifies a minFraud Score,
      *                                             minFraud Insights, or minFraud Factors request. This
      *                                             ID is returned at /id in the response. This field is
      *                                             not required if you provide at least one of the transaction's
-     *                                             `ipAddress`, `maxmindId`, or `transactionId`. You are
+     *                                             `maxmindId` or `transactionId`. You are
      *                                             encouraged to provide it if the request was made to one of
      *                                             these services.
      * @param string               $notes          Optional. Your notes on the fraud tag associated with
@@ -85,7 +87,7 @@ class ReportTransaction extends ServiceClient
      *                                             helpful.
      * @param string               $transactionId  Optional. The transaction ID you originally passed to
      *                                             minFraud. This field is not required if you provide at
-     *                                             least one of the transaction's `ipAddress`, `maxmindId`, or
+     *                                             least one of the transaction's `maxmindId` or
      *                                             `minfraudId`. You are encouraged to provide it or the
      *                                             transaction's `maxmindId` or `minfraudId`.
      *
@@ -133,6 +135,12 @@ class ReportTransaction extends ServiceClient
         }
 
         if ($ipAddress !== null) {
+            @trigger_error(
+                'ipAddress (ip_address) is deprecated and will be removed in 4.0.0. '
+                . 'Use transactionId, minfraudId, or maxmindId '
+                . '(transaction_id, minfraud_id, or maxmind_id in the array form).',
+                \E_USER_DEPRECATED,
+            );
             if (!filter_var($ipAddress, \FILTER_VALIDATE_IP)) {
                 $this->maybeThrowInvalidInputException("$ipAddress is an invalid IP address");
             }
@@ -184,7 +192,7 @@ class ReportTransaction extends ServiceClient
         ) {
             throw new InvalidInputException(
                 'The user must pass at least one of the following: '
-                . 'ipAddress, minfraudId, maxmindId, transactionId.'
+                . 'minfraudId, maxmindId, transactionId.'
             );
         }
 
