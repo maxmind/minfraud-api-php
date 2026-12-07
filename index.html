@@ -192,7 +192,7 @@ string is expected, is always rejected.</p><p>If the report is successful, nothi
 exception will be thrown.</p><p>See the API documentation for more details.</p><h4 id=report-transaction-exceptions>Report Transaction Exceptions<a class=heading-anchor href=#report-transaction-exceptions aria-label="Link to Report Transaction Exceptions">#</a></h4><p>All externally visible exceptions are in the <code>\MaxMind\Exception</code> namespace.
 The possible exceptions are:</p><ul><li><code>InvalidInputException</code> - This will be thrown when the <code>->report()</code> method
 is called with invalid input data or when the required fields are missing.
-The required fields are <code>tag</code> and one or more of the following: <code>ipAddress</code>,
+The required fields are <code>tag</code> and one or more of the following:
 <code>maxmindId</code>, <code>minfraudId</code>, or <code>transactionId</code>.</li><li><code>AuthenticationException</code> - This will be thrown on calling <code>->report()</code>,
 when the server is unable to authenticate the request, e.g., if the license
 key or account ID is invalid.</li><li><code>InvalidRequestException</code> - This will be thrown on calling <code>->report()</code> when
@@ -210,7 +210,6 @@ exceptions.</li></ul><h4 id=report-transaction-example>Report Transaction Exampl
 </span></span></span><span style=display:flex><span><span style=color:#953800>$rt</span> <span style=color:#0550ae>=</span> <span style=color:#cf222e>new</span> <span style=color:#1f2328>ReportTransaction</span><span style=color:#1f2328>(</span><span style=color:#0550ae>1</span><span style=color:#1f2328>,</span> <span style=color:#0a3069>&#39;ABCD567890&#39;</span><span style=color:#1f2328>);</span>
 </span></span><span style=display:flex><span>
 </span></span><span style=display:flex><span><span style=color:#953800>$rt</span><span style=color:#0550ae>-&gt;</span><span style=color:#1f2328>report</span><span style=color:#1f2328>(</span>
-</span></span><span style=display:flex><span>    <span style=color:#1f2328>ipAddress</span><span style=color:#0550ae>:</span> <span style=color:#0a3069>&#39;152.216.7.110&#39;</span><span style=color:#1f2328>,</span>
 </span></span><span style=display:flex><span>    <span style=color:#1f2328>tag</span><span style=color:#0550ae>:</span> <span style=color:#0a3069>&#39;chargeback&#39;</span><span style=color:#1f2328>,</span>
 </span></span><span style=display:flex><span>    <span style=color:#1f2328>chargebackCode</span><span style=color:#0550ae>:</span> <span style=color:#0a3069>&#39;UA02&#39;</span><span style=color:#1f2328>,</span>
 </span></span><span style=display:flex><span>    <span style=color:#1f2328>minfraudId</span><span style=color:#0550ae>:</span> <span style=color:#0a3069>&#39;26ae87e4-5112-4f76-b0f7-4132d45d72b2&#39;</span><span style=color:#1f2328>,</span>
