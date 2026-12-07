@@ -5,7 +5,6 @@
 /.phpcs-standard.xml export-ignore
 /CLAUDE.md export-ignore
 /README.dev.md export-ignore
-/bin/ export-ignore
 /box.json export-ignore
 /dev-bin/ export-ignore
 /docs/ export-ignore
