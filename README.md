@@ -303,7 +303,7 @@ The possible exceptions are:
 
 - `InvalidInputException` - This will be thrown when the `->report()` method
   is called with invalid input data or when the required fields are missing.
-  The required fields are `tag` and one or more of the following: `ipAddress`,
+  The required fields are `tag` and one or more of the following:
   `maxmindId`, `minfraudId`, or `transactionId`.
 - `AuthenticationException` - This will be thrown on calling `->report()`,
   when the server is unable to authenticate the request, e.g., if the license
@@ -330,7 +330,6 @@ use MaxMind\MinFraud\ReportTransaction;
 $rt = new ReportTransaction(1, 'ABCD567890');
 
 $rt->report(
-    ipAddress: '152.216.7.110',
     tag: 'chargeback',
     chargebackCode: 'UA02',
     minfraudId: '26ae87e4-5112-4f76-b0f7-4132d45d72b2',
